@@ -1,0 +1,8 @@
+.venv/
+bin/
+models/*.gguf
+__pycache__/
+*.pyc
+*.log
+.git/
+finalrentals-ai-submission.zip
