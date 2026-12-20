@@ -6,7 +6,7 @@ Three deliverables:
 
 - **Task 1:** [Three improvements to AskFfin](docs/task1-improve-askffin.md)
 - **Task 2:** [Hosting Qwen on AWS](docs/task2-hosting.md)
-- **Task 3:** Minimal FastAPI policy chatbot in this repo. **Live demo:** https://thumb-ages-remarks-relations.trycloudflare.com (temporary Cloudflare quick tunnel; local: `http://127.0.0.1:8000`)
+- **Task 3:** Minimal FastAPI policy chatbot in this repo. **Live demo:** https://finalrentals-chat.onrender.com (Render Free, Singapore; local: `http://127.0.0.1:8000`)
 
 ## Task 3: policy chatbot
 
@@ -94,15 +94,15 @@ docker build -t finalrentals-chat .
 docker run -p 8000:8000 -e LLM_BACKEND=none finalrentals-chat
 ```
 
-The Docker image is configured for Render's free web service (`render.yaml`): it listens on Render's `$PORT`, has health check `/healthz`, excludes the 101 MB GGUF via `.dockerignore`, and runs in grounded deterministic mode (`LLM_BACKEND=none`). On Render Free: 512 MB RAM / 0.1 CPU, sleeps after 15 min idle (~1 min cold start), stable `https://*.onrender.com` URL. For the local model, run the app directly with `uvicorn` as above.
+The Docker image is deployed as Render Free web service `finalrentals-chat` at https://finalrentals-chat.onrender.com (Singapore, health check `/healthz`). It listens on Render's `$PORT`, excludes the 101 MB GGUF via `.dockerignore`, and runs in grounded deterministic mode (`LLM_BACKEND=none`). On Render Free: 512 MB RAM / 0.1 CPU, sleeps after 15 min idle (~1 min cold start), stable `https://*.onrender.com` URL. For the local model, run the app directly with `uvicorn` as above.
 
-To deploy: push this folder to a GitHub/GitLab repo, then in Render choose **New → Blueprint** (or **New → Web Service → Docker**) and select the repo. `render.yaml` supplies the free plan and `LLM_BACKEND=none`.
+To redeploy, push to `main` or use the Render deploy button above. `render.yaml` supplies the free plan and `LLM_BACKEND=none`.
 
-### Keeping the public demo alive
+### Backup laptop tunnel
 
-The demo runs on this machine behind a temporary Cloudflare quick tunnel. A detached supervisor (`scripts/supervise_demo.sh`) restarts `uvicorn` or `cloudflared` if either exits and writes the current URL to `LIVE_URL.txt`.
+The original demo still runs on this machine behind a temporary Cloudflare quick tunnel as a backup. A detached supervisor (`scripts/supervise_demo.sh`) restarts `uvicorn` or `cloudflared` if either exits and writes the current URL to `LIVE_URL.txt`.
 
 - Check status: `pgrep -af 'supervise_demo|uvicorn app.main|cloudflared tunnel'`
-- Check URL: `cat /home/jishnu/finalrentals-ai/LIVE_URL.txt`
-- Health check: `curl -sS https://thumb-ages-remarks-relations.trycloudflare.com/healthz`
-- If `cloudflared` ever restarts, its quick-tunnel URL changes; read `LIVE_URL.txt` and update the link you shared. The machine must stay powered on and online.
+- Check backup URL: `cat /home/jishnu/finalrentals-ai/LIVE_URL.txt`
+- Render health check: `curl -sS https://finalrentals-chat.onrender.com/healthz`
+- If `cloudflared` restarts, its quick-tunnel URL changes; the Render URL is stable and preferred for sharing.

@@ -3,6 +3,7 @@ services:
     name: finalrentals-chat
     runtime: docker
     plan: free
+    region: singapore
     healthCheckPath: /healthz
     envVars:
       - key: LLM_BACKEND
