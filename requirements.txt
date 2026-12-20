@@ -1,5 +1,5 @@
-fastapi>=0.110
-uvicorn[standard]>=0.27
-pydantic>=2.6
-httpx>=0.27
-llama-cpp-python==0.2.62
+fastapi==0.128.0
+uvicorn==0.40.0
+pydantic==2.12.5
+httpx==0.28.1
+llama-cpp-python @ https://github.com/abetlen/llama-cpp-python/releases/download/v0.2.62/llama_cpp_python-0.2.62-cp310-cp310-manylinux_2_17_x86_64.whl ; python_version == "3.10" and sys_platform == "linux" and platform_machine == "x86_64"
